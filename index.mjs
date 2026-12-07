@@ -1,6 +1,5 @@
 import * as dotenv from "dotenv"; // see https://github.com/motdotla/dotenv#how-do-i-use-dotenv-with-import
 import { Octokit } from "octokit";
-import { paginateRest } from "@octokit/plugin-paginate-rest";
 import fs, { mkdirSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -10,8 +9,7 @@ import chalk from "chalk";
 const { log } = console;
 dotenv.config();
 
-const MyOctokit = Octokit.plugin(paginateRest);
-const octokit = new MyOctokit({ auth: process.env.GITHUB_TOKEN });
+const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
 
 function isBackupUpToDate(existingBundles, latestDate) {
   return Object.keys(existingBundles).some((existingBundle) =>
